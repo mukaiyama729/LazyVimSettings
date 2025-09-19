@@ -7,6 +7,16 @@ return {
       },
     },
   },
+  -- Java Debug AdapterとJava Testをインストール
+  {
+    "williamboman/mason.nvim",
+    opts = {
+      ensure_installed = {
+        "java-debug-adapter",
+        "java-test",
+      },
+    },
+  },
   -- jdtls 本体 - LazyVimのJava設定をオーバーライド
   {
     "mfussenegger/nvim-jdtls",
@@ -67,9 +77,18 @@ return {
           "--add-modules=ALL-SYSTEM",
           "--add-opens", "java.base/java.util=ALL-UNNAMED",
           "--add-opens", "java.base/java.lang=ALL-UNNAMED",
+        }
+        
+        -- Lombokサポートを追加
+        local lombok_jar = mason .. "/lombok.jar"
+        if vim.fn.filereadable(lombok_jar) == 1 then
+          table.insert(cmd, string.format("-javaagent:%s", lombok_jar))
+        end
+        
+        vim.list_extend(cmd, {
           "-jar", launcher,
           "-configuration", config_dir,
-        }
+        })
         
         if project_name then
           vim.list_extend(cmd, {
@@ -92,14 +111,81 @@ return {
         runtimes[1].default = true
       end
       
-      -- settingsを拡張
+      -- DAPバンドル（デバッグとテスト）を設定
+      local bundles = {}
+      local mason_registry_ok, mason_registry = pcall(require, "mason-registry")
+      if mason_registry_ok then
+        -- Java Debug Adapter
+        if mason_registry.is_installed("java-debug-adapter") then
+          local debug_jar_patterns = {
+            vim.fn.expand("$MASON/share/java-debug-adapter/com.microsoft.java.debug.plugin-*.jar"),
+          }
+          for _, jar_pattern in ipairs(debug_jar_patterns) do
+            for _, bundle in ipairs(vim.split(vim.fn.glob(jar_pattern), "\n")) do
+              if bundle ~= "" then
+                table.insert(bundles, bundle)
+              end
+            end
+          end
+        end
+        
+        -- Java Test
+        if mason_registry.is_installed("java-test") then
+          local test_jar_patterns = {
+            vim.fn.expand("$MASON/share/java-test/*.jar"),
+          }
+          for _, jar_pattern in ipairs(test_jar_patterns) do
+            for _, bundle in ipairs(vim.split(vim.fn.glob(jar_pattern), "\n")) do
+              if bundle ~= "" then
+                table.insert(bundles, bundle)
+              end
+            end
+          end
+        end
+      end
+      
+      -- init_optionsにバンドルを設定
+      opts.init_options = vim.tbl_deep_extend("force", opts.init_options or {}, {
+        bundles = bundles,
+      })
+      
+      -- settingsを拡張（Springサポートも含む）
       opts.settings = vim.tbl_deep_extend("force", opts.settings or {}, {
         java = {
           configuration = {
             runtimes = runtimes,
           },
+          inlayHints = {
+            parameterNames = {
+              enabled = "all",
+            },
+          },
+          -- Spring Boot関連の設定
+          completion = {
+            favoriteStaticMembers = {
+              "org.assertj.core.api.Assertions.*",
+              "org.junit.jupiter.api.Assertions.*",
+              "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*",
+              "org.springframework.test.web.servlet.result.MockMvcResultMatchers.*",
+            },
+          },
+          sources = {
+            organizeImports = {
+              starThreshold = 9999,
+              staticStarThreshold = 9999,
+            },
+          },
         },
       })
+      
+      -- DAP設定を有効化
+      opts.dap = vim.tbl_deep_extend("force", opts.dap or {}, {
+        hotcodereplace = "auto",
+        config_overrides = {},
+      })
+      
+      -- テスト設定を有効化
+      opts.test = true
       
       return opts
     end,
