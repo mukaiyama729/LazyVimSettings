@@ -101,12 +101,24 @@ local settings = {
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 capabilities.textDocument.completion.completionItem.snippetSupport = true
 
+-- nvim-jdtlsがMasonのjdtlsを検出しないようにPATHからMasonのbinを一時的に除外
+local original_path = vim.env.PATH
+local mason_bin = vim.fn.stdpath("data") .. "/mason/bin"
+if vim.env.PATH:find(mason_bin, 1, true) then
+  vim.env.PATH = vim.env.PATH:gsub(":" .. vim.fn.escape(mason_bin, "/.") .. ":", ":")
+  vim.env.PATH = vim.env.PATH:gsub("^" .. vim.fn.escape(mason_bin, "/.") .. ":", "")
+  vim.env.PATH = vim.env.PATH:gsub(":" .. vim.fn.escape(mason_bin, "/.") .. "$", "")
+end
+
 jdtls.start_or_attach({
   cmd = cmd,
   settings = settings,
   capabilities = capabilities,
   root_dir = jdtls.setup.find_root({ ".git", "mvnw", "gradlew", "pom.xml", "build.gradle" }),
   on_attach = function(client, bufnr)
+    -- PATHを元に戻す
+    vim.env.PATH = original_path
+    
     -- キーマップなどの設定
     local opts = { noremap = true, silent = true, buffer = bufnr }
     vim.keymap.set("n", "<leader>co", function() require("jdtls").organize_imports() end, opts)
@@ -117,3 +129,6 @@ jdtls.start_or_attach({
     vim.keymap.set("v", "<leader>cm", function() require("jdtls").extract_method(true) end, opts)
   end,
 })
+
+-- PATHを元に戻す（起動に失敗した場合のため）
+vim.env.PATH = original_path
