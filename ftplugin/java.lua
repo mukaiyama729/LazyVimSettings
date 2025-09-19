@@ -45,6 +45,9 @@ end
 -- ワークスペース（プロジェクトごとに分離）
 local workspace_dir = home .. "/.local/share/eclipse/" .. vim.fn.fnamemodify(vim.fn.getcwd(), ":p:h:t")
 
+-- JAVA_HOME環境変数をJava 21に設定（MasonのjdtlsスクリプトのJavaバージョンチェックを通すため）
+vim.fn.setenv("JAVA_HOME", java21_home)
+
 -- LSPランタイムは Java 21 を使用
 local cmd = {
   java21_home .. "/bin/java",
