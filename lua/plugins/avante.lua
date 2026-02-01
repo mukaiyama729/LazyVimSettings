@@ -21,7 +21,7 @@ return {
     end,
     ---@alias Provider "claude" | "openai" | "azure" | "gemini" | "cohere" | "copilot" | string
     ---@type Provider
-    provider = "gemini", -- The provider used in Aider mode or in the planning phase of Cursor Planning Mode
+    provider = "gemini-cli", -- The provider used in Aider mode or in the planning phase of Cursor Planning Mode
     ---@alias Mode "agentic" | "legacy"
     ---@type Mode
     mode = "agentic", -- The default mode for interaction. "agentic" uses tools to automatically generate code, "legacy" uses the old planning method to generate code.
@@ -29,6 +29,16 @@ return {
     -- currently designating it as `copilot` provider is dangerous because: https://github.com/yetone/avante.nvim/issues/1048
     -- Of course, you can reduce the request frequency by increasing `suggestion.debounce`.
     auto_suggestions_provider = "gemini",
+    acp_providers = {
+      ["gemini-cli"] = {
+        command = "gemini",
+        args = { "--experimental-acp" },
+        env = {
+          GEMINI_API_KEY = os.getenv("GEMINI_API_KEY"),
+          NODE_NO_WARNINGS = "1",
+        },
+      },
+    },
     providers = {
       copilot = {
         endpoint = "https://api.githubcopilot.com", -- The endpoint for the Copilot API
@@ -49,6 +59,7 @@ return {
           max_completion_tokens = 8192,
           reasoning_effort = "high",
         },
+        disable_tools = true,
       },
       openai = {
         endpoint = "https://api.openai.com/v1",
