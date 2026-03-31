@@ -21,7 +21,7 @@ return {
     end,
     ---@alias Provider "claude" | "openai" | "azure" | "gemini" | "cohere" | "copilot" | string
     ---@type Provider
-    provider = "copilot", -- The provider used in Aider mode or in the planning phase of Cursor Planning Mode
+    provider = "claude-code", -- The provider used in Aider mode or in the planning phase of Cursor Planning Mode
     ---@alias Mode "agentic" | "legacy"
     ---@type Mode
     mode = "agentic", -- The default mode for interaction. "agentic" uses tools to automatically generate code, "legacy" uses the old planning method to generate code.
@@ -29,6 +29,40 @@ return {
     -- currently designating it as `copilot` provider is dangerous because: https://github.com/yetone/avante.nvim/issues/1048
     -- Of course, you can reduce the request frequency by increasing `suggestion.debounce`.
     auto_suggestions_provider = "copilot",
+    acp_providers = {
+      ["claude-code"] = {
+        command = "npx",
+        args = { "@zed-industries/claude-code-acp" },
+        env = {
+          CLAUDE_CODE_USE_BEDROCK = "1",
+          ANTHROPIC_MODEL = "us.anthropic.claude-sonnet-4-20250514-v1:0",
+          ANTHROPIC_SMALL_FAST_MODEL = "us.anthropic.claude-3-7-sonnet-20250219-v1:0",
+          ANTHROPIC_BEDROCK_BASE_URL = "https://openai-proxy.linecorp.com/",
+          AWS_REGION = "us-east-1",
+          AWS_ACCESS_KEY_ID = "anything_is_fine",
+          AWS_SECRET_ACCESS_KEY = "anything_is_fine",
+          AWS_SESSION_TOKEN = "ck-mmukaiya-zwGZaIHQUNHxe645tCVY0DFrBgCA",
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1",
+          DISABLE_NON_ESSENTIAL_MODEL_CALLS = "1",
+          API_TIMEOUT_MS = "600000",
+        },
+      },
+      ["codex"] = {
+        command = "codex-acp",
+        env = {
+          MODEL = "o3",
+          MODEL_PROVIDER = "ly-chatai",
+          API_TIMEOUT_MS = "600000",
+          MODEL_PROVIDERS = {
+            ly_chatai = {
+              name = "LY ChatAI",
+              base_url = "https://openai-proxy.linecorp.com/v1",
+              env_key = "OPENAI_CODEX_API_KEY",
+            },
+          },
+        },
+      },
+    }, -- The providers used in ACP mode. If empty, use the main provider.
     providers = {
       copilot = {
         endpoint = "https://api.githubcopilot.com", -- The endpoint for the Copilot API
@@ -226,7 +260,7 @@ return {
     "nvim-lua/plenary.nvim",
     "MunifTanjim/nui.nvim",
     --- The below dependencies are optional,
-    "echasnovski/mini.pick", -- for file_selector provider mini.pick
+    "nvim-mini/mini.pick", -- for file_selector provider mini.pick
     "nvim-telescope/telescope.nvim", -- for file_selector provider telescope
     "hrsh7th/nvim-cmp", -- autocompletion for avante commands and mentions
     "ibhagwan/fzf-lua", -- for file_selector provider fzf

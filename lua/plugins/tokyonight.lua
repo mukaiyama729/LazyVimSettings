@@ -6,7 +6,7 @@ return {
     style = "night",
     transparent = true,
     styles = {
-      sidebars = "transparent",
+      sidebars = "normal",
       floats = "normal",
     },
     on_highlights = function(hl, c)
@@ -26,6 +26,6 @@ return {
   },
   config = function(_, opts)
     require("tokyonight").setup(opts)
-    vim.cmd([[colorscheme tokyonight]])
+    -- colorscheme設定は別ファイル(colorscheme.lua)で管理
   end,
 }
