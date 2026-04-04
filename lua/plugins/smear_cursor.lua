@@ -4,7 +4,7 @@ return {
     event = "VeryLazy",
     cond = vim.g.neovide == nil,
     opts = {
-      cursor_color = "#ff8800",
+      cursor_color = "#de9103",
       --stiffness = 0.8,
       --trailing_stiffness = 0.6,
       --damping = 0.95,

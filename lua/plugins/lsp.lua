@@ -9,9 +9,10 @@ return {
   },
   -- Java Debug AdapterとJava Testをインストール
   {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
     opts = {
       ensure_installed = {
+        "lua-language-server",
         "java-debug-adapter",
         "java-test",
       },

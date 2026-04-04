@@ -48,10 +48,10 @@ return {
         --   }
         -- end,
       },
-      flutter_path = "<full/path/if/needed>", -- <-- this takes priority over the lookup
+      --flutter_path = "<full/path/if/needed>", -- <-- this takes priority over the lookup
       flutter_lookup_cmd = nil, -- example "dirname $(which flutter)" or "asdf where flutter"
       root_patterns = { ".git", "pubspec.yaml" }, -- patterns to find the root of your flutter project
-      fvm = false, -- takes priority over path, uses <workspace>/.fvm/flutter_sdk if enabled
+      fvm = true, -- takes priority over path, uses <workspace>/.fvm/flutter_sdk if enabled
       default_run_args = nil, -- Default options for run command (i.e `{ flutter = "--no-version-check" }`). Configured separately for `dart run` and `flutter run`.
       widget_guides = {
         enabled = false,
@@ -91,10 +91,10 @@ return {
           virtual_text_str = "■", -- the virtual text character to highlight
         },
         --- OR you can specify a function to deactivate or change or control how the config is created
-        capabilities = function(config)
-          config.specificThingIDontWant = false
-          return config
-        end,
+        --capabilities = function(config)
+        --  config.specificThingIDontWant = false
+        --  return config
+        --end,
         -- see the link below for details on each option:
         -- https://github.com/dart-lang/sdk/blob/master/pkg/analysis_server/tool/lsp_spec/README.md#client-workspace-configuration
         settings = {
