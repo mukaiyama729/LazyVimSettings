@@ -3,7 +3,7 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "evening", -- ← 新テーマ名
+      colorscheme = "catppuccin", -- ← 新テーマ名
     },
   },
 }

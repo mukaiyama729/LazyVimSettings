@@ -51,7 +51,7 @@ return {
       --flutter_path = "<full/path/if/needed>",     -- <-- this takes priority over the lookup
       -- flutter_lookup_cmd = "dirname $(which flutter)", -- example "dirname $(which flutter)" or "asdf where flutter"
       root_patterns = { ".git", "pubspec.yaml" }, -- patterns to find the root of your flutter project
-      fvm = false, -- takes priority over path, uses <workspace>/.fvm/flutter_sdk if enabled
+      fvm = true, -- takes priority over path, uses <workspace>/.fvm/flutter_sdk if enabled
       default_run_args = nil, -- Default options for run command (i.e `{ flutter = "--no-version-check" }`). Configured separately for `dart run` and `flutter run`.
       widget_guides = {
         enabled = false,
