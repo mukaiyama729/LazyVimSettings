@@ -1,0 +1,12 @@
+return {
+  {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        jdtls = nil,  -- 自動起動させない
+      },
+    },
+  },
+  -- jdtls 本体
+  { "mfussenegger/nvim-jdtls" },
+}

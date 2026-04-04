@@ -13,7 +13,6 @@ A personalized Neovim configuration built on [LazyVim](https://github.com/LazyVi
 
 This configuration integrates several powerful AI coding assistants:
 
-- **[CopilotChat.nvim](https://github.com/CopilotC-Nvim/CopilotChat.nvim)** - Chat with GitHub Copilot directly in Neovim (Claude 3.7 Sonnet)
 - **[avante.nvim](https://github.com/yetone/avante.nvim)** - Advanced AI coding assistant with multiple model providers
 - **[mcphub.nvim](https://github.com/ravitemer/mcphub.nvim)** - Model Context Protocol integration for enhanced AI capabilities
 - **GitHub Copilot** - AI code completion
@@ -76,7 +75,6 @@ This configuration is based on [LazyVim](https://github.com/LazyVim/LazyVim). To
 ## ⌨️ Key Mappings
 
 - `<leader>a` - AI assistants menu
-- `<leader>aa` - Toggle CopilotChat
 - `<leader>av` - Avante AI assistant
 - See `:help` or browse the source code for more keymaps
 
